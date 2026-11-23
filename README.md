@@ -126,13 +126,95 @@ THub มาพร้อมกับระบบดาวน์โหลดแล
 
 ---
 
-## 📥 วิธีติดตั้งและเข้าใช้งาน (Installation)
+## 🛠️ วิธีการติดตั้งและ Build โปรแกรมใช้งานเอง (Build from Source)
 
-1. ไปที่หมวด [Releases](../../releases) ของ Repository นี้
-2. ดาวน์โหลดไฟล์ **`THub_Release_v1.x.x.zip`** ล่าสุด
-3. แตกไฟล์ (Extract) ไว้ในโฟลเดอร์ที่คุณต้องการ (เช่น `D:\THub_Launcher\`)
-4. ดับเบิ้ลคลิกที่ไฟล์ **`THub.exe`** 
-5. ไปที่เมนู **Flagship Products** เพื่อเริ่มติดตั้ง T-Series ลงในเครื่องของคุณได้ทันที!
+> [!IMPORTANT]
+> **หมายเหตุสำคัญเกี่ยวกับการใช้งาน:**  
+> โปรเจกต์นี้**ไม่มีการแจกจ่ายไฟล์ Releases แบบสำเร็จรูป (.exe / pre-built zip)** บน GitHub  
+> เพื่อความปลอดภัย ความโปร่งใสของโอเพนซอร์ส (100% Open-Source Transparency) ป้องกันปัญหา Antivirus ตรวจจับผิดพลาด (False Positive) และเปิดโอกาสให้ผู้ใช้งานและนักม็อดสามารถตรวจสอบโค้ด ปรับแต่ง และคอมไพล์โปรแกรมตามสภาพแวดล้อมระบบของตนเองได้อย่างปลอดภัย
+
+---
+
+### 📋 สิ่งที่ต้องเตรียมก่อนติดตั้ง (Prerequisites)
+1. **Windows 10 / 11** (64-bit)
+2. **Python 3.10 ขึ้นไป** (แนะนำ Python 3.10.x หรือ 3.11.x)
+   * ⚠️ **ข้อควรระวัง:** ในขั้นตอนติดตั้ง Python ต้องทำเครื่องหมายถูกที่ **`Add Python to PATH`** เสมอ
+3. **Git** (สำหรับโคลนโปรเจกต์ หรือดาวน์โหลดแบบ ZIP ก็ได้)
+
+---
+
+### 📥 ขั้นตอนที่ 1: ดาวน์โหลดโปรเจกต์ (Clone / Download)
+เปิด Terminal / PowerShell หรือ Command Prompt แล้วรันคำสั่ง:
+```bash
+git clone https://github.com/memolyviza2012-max/THub-Launcher.git
+cd THub-Launcher
+```
+*(หรือกดปุ่มสีเขียว **Code > Download ZIP** จากหน้า GitHub แล้วแตกไฟล์ลงในโฟลเดอร์ที่ต้องการ)*
+
+---
+
+### 📦 ขั้นตอนที่ 2: ติดตั้ง Dependencies
+เปิด Command Prompt หรือ PowerShell ในโฟลเดอร์โปรเจกต์ แล้วรัน:
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+### ▶️ วิธีการเปิดใช้งานทันทีผ่าน Source Code (ไม่ต้องบิลด์)
+หากต้องการใช้งานทันทีโดยไม่ต้องรอคอมไพล์ สามารถเปิดได้ทันทีผ่าน:
+* **รันผ่าน Python:**
+  ```bash
+  python app_pyqt6.py
+  ```
+* **หรือดับเบิลคลิก:** ไฟล์ **`run_thub.bat`** หรือ **`run_thub_pyqt6.bat`** หน้าต่างโปรแกรมจะเปิดขึ้นมาทำงานทันที
+
+---
+
+### 🔨 วิธีการ Build เป็นไฟล์โปรแกรม (.exe) สำหรับใช้งานเอง
+หากต้องการบิลด์ให้เป็นแอปพลิเคชันแบบ Standalone EXE เพื่อพกพาหรือเปิดแบบไม่ต้องผ่าน Command Line:
+
+* **วิธีที่ 1 (สะดวกสุด - วันคลิกบิลด์):**  
+  ดับเบิลคลิกไฟล์ **`build_thub.bat`** ระบบจะตรวจสอบ dependencies และคอมไพล์โปรแกรมให้อัตโนมัติ
+* **วิธีที่ 2 (รันผ่านคำสั่ง):**
+  ```bash
+  python build_release_2.0.py
+  ```
+
+🎉 **เมื่อกระบวนการบิลด์เสร็จสิ้น:**
+* ไฟล์โปรแกรมพร้อมใช้งานจะถูกสร้างไว้ที่: **`dist/THub/THub.exe`**
+* คุณสามารถดับเบิลคลิก `THub.exe` หรือรันผ่าน `run_thub.bat` เพื่อใช้งานได้ทันที!
+
+<details>
+<summary><b>English Guide: How to Clone & Build from Source</b></summary>
+
+### Prerequisites
+- Windows 10/11 (64-bit)
+- Python 3.10+ (Make sure to check **Add Python to PATH**)
+- Git
+
+### Steps
+1. **Clone Repository:**
+   ```bash
+   git clone https://github.com/memolyviza2012-max/THub-Launcher.git
+   cd THub-Launcher
+   ```
+2. **Install Dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Run Directly from Source:**
+   ```bash
+   python app_pyqt6.py
+   ```
+   *(or double-click `run_thub.bat`)*
+4. **Build Standalone Executable (.exe):**
+   ```bash
+   python build_release_2.0.py
+   ```
+   *(or double-click `build_thub.bat`)*
+   Output binary will be located in `dist/THub/THub.exe`.
+</details>
 
 ---
 
