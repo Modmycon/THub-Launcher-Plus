@@ -78,6 +78,13 @@ class TRunBatchDock(QWidget):
 
         self.init_ui()
 
+        # Remember the parameters for each game (batch_settings.py)
+        try:
+            from batch_settings import BatchSettingsKeeper
+            self.settings_keeper = BatchSettingsKeeper(self)
+        except Exception as e:
+            print(f"Batch settings are not remembered: {e}")
+
     def _on_return_to_studio_clicked(self):
         if self.parent_window and hasattr(self.parent_window, 'switch_workspace_mode'):
             self.parent_window.switch_workspace_mode('studio')

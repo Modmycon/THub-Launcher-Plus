@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 import re
 
-_PROTECTED = re.compile(r'(<[^>]+>|\\n|\\r|\n|\r|\$\$[^\$]+\$\$|#[A-Za-z0-9_]+|~[A-Za-z0-9_]+|\{[^}\r\n]+\}|\[\[[^\]]+\]\]|\[(?!TAG_\d+\])[a-zA-Z0-9_.]+\]|%(?:[0-9.]*[a-zA-Z]+|[0-9]+)|@)')
+_PROTECTED = re.compile(r'(~HC_~\w+~~|~[^~\r\n]*~|\$USER_NAME_OR_ID|<[^>]+>|\\n|\\r|\n|\r|\$\$[^\$]+\$\$|#[A-Za-z0-9_]+|~[A-Za-z0-9_]+|\{[^}\r\n]+\}|\[\[[^\]]+\]\]|\[(?!TAG_\d+\])[a-zA-Z0-9_.]+\]|%(?:[0-9.]*[a-zA-Z]+|[0-9]+)|@)')
 
 
 def tags_match(source, target):

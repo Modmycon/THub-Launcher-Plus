@@ -158,7 +158,7 @@ class TRunWorker(QRunnable):
 
     # Pre-compiled regex patterns at class level to avoid re-compiling on every call
     _RE_THAI = _re_module.compile(r'[\u0E00-\u0E7F]')
-    _RE_TAG = _re_module.compile(r'(<[^>]+>|\\n|\\r|\n|\r|\$\$[^\$]+\$\$|#[A-Za-z0-9_]+|~[A-Za-z0-9_]+|\{[^}\r\n]+\}|\[\[[^\]]+\]\]|\[(?!TAG_\d+\])[a-zA-Z0-9_.]+\]|%(?:[0-9.]*[a-zA-Z]+|[0-9]+)|@)')
+    _RE_TAG = _re_module.compile(r'(~HC_~\w+~~|~[^~\r\n]*~|\$USER_NAME_OR_ID|<[^>]+>|\\n|\\r|\n|\r|\$\$[^\$]+\$\$|#[A-Za-z0-9_]+|~[A-Za-z0-9_]+|\{[^}\r\n]+\}|\[\[[^\]]+\]\]|\[(?!TAG_\d+\])[a-zA-Z0-9_.]+\]|%(?:[0-9.]*[a-zA-Z]+|[0-9]+)|@)')
     _RE_BROKEN_TAG = _re_module.compile(r'\[TAG_\d+\]', _re_module.IGNORECASE)
     _RE_FOREIGN_SCRIPTS = _re_module.compile(r'[\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\uAC00-\uD7AF\u1100-\u11FF\u3040-\u30ff]')
     _RE_TSV_LINE = _re_module.compile(r'^"?([^"\t]+)"?\t(.*)')
