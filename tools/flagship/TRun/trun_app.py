@@ -543,7 +543,7 @@ class TRunWorker(QRunnable):
             return
 
         total_rows = len(rows)
-        self.signals.log.emit(_("log_found_rows") if '_' in globals() else f"Found {total_rows} total rows", "#a6e3a1")
+        self.signals.log.emit(_("log_found_rows", total_rows=total_rows) if '_' in globals() else f"Found {total_rows} total rows", "#a6e3a1")
         
         col_id = 0
         col_source = 1
@@ -1720,7 +1720,7 @@ class TRunApp(QMainWindow):
             new_name = new_name.strip()
             if new_name == active: return
             if new_name in self.profiles_data["presets"]:
-                QMessageBox.warning(self, "Warning", _("warn_profile_exists"))
+                QMessageBox.warning(self, "Warning", _("warn_profile_exists", new_name=new_name))
                 return
                 
             self.profiles_data["presets"][new_name] = self.profiles_data["presets"].pop(active)
@@ -1735,7 +1735,7 @@ class TRunApp(QMainWindow):
             QMessageBox.warning(self, "Warning", _("warn_cannot_delete_default"))
             return
             
-        reply = QMessageBox.question(self, _("confirm_delete_title"), _("confirm_delete_msg"),
+        reply = QMessageBox.question(self, _("confirm_delete_title"), _("confirm_delete_msg", active=active),
                                      QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No)
         if reply == QMessageBox.StandardButton.Yes:
             del self.profiles_data["presets"][active]
